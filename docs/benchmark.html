@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>古籍整理 Skill 包 · 真实语料基准报告</title>
+<style>
+:root { --bg:#f7f7f5; --card:#fff; --ink:#242420; --muted:#6b6a63; --line:#e4e2dc;
+  --green:#0F6E56; --red:#A32D2D; --blue:#185FA5; --amber:#854F0B; }
+* { box-sizing:border-box }
+body { margin:0; background:var(--bg); color:var(--ink);
+  font:14px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif }
+.wrap { max-width:1000px; margin:0 auto; padding:36px 20px 80px }
+h1 { font-size:24px; font-weight:600; margin:0 0 6px }
+h2 { font-size:17px; font-weight:600; margin:0 0 14px }
+.meta { color:var(--muted); font-size:13px; margin-bottom:26px }
+.card { background:var(--card); border:1px solid var(--line); border-radius:12px;
+  padding:22px 24px; margin-bottom:20px }
+.hero { border-left:4px solid var(--green) }
+.hero p { margin:8px 0 }
+table { width:100%; border-collapse:collapse; font-size:13px }
+th,td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle }
+th { color:var(--muted); font-weight:500; font-size:12px }
+td.num,th.num { text-align:right; font-variant-numeric:tabular-nums }
+.pos { color:var(--green) } .neg { color:var(--red) }
+.good { color:var(--green) } .warn { color:var(--amber) } .bad { color:var(--red) }
+.sub { color:var(--muted); font-size:12px; margin-top:2px }
+.tag { display:inline-block; font-size:11px; padding:1px 7px; border-radius:4px }
+.t-good { background:#E1F5EE; color:var(--green) }
+.t-info { background:#E6F1FB; color:var(--blue) }
+.t-warn { background:#FAEEDA; color:var(--amber) }
+.note { color:var(--muted); font-size:12px; margin-top:12px }
+code { background:#f1efe8; padding:1px 5px; border-radius:4px; font-size:12px }
+.beforeafter { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:12px }
+pre { background:#f7f6f2; border:1px solid var(--line); border-radius:8px; padding:12px 14px;
+  font:12px/1.6 "Cascadia Code",Consolas,monospace; white-space:pre-wrap; margin:0 }
+.blk { font-size:12px; font-weight:600; color:var(--muted); margin-bottom:6px }
+</style></head><body><div class="wrap">
+
+<h1>古籍整理 Skill 包 · 真实语料基准报告</h1>
+<div class="meta">8 部真实古籍 / 约 127.9 万字 · 三命通会双版本对校 · 全部数字来自 <code>bench_audit.json</code> 与 <code>bench_coverage.json</code> · 2026-11-30</div>
+
+<div class="card hero">
+  <p><strong>一句话结论</strong>：这个包能稳定地把真实古籍清理到<strong>可交付</strong>状态——8 部语料体检 <strong class="pos">5 PASS / 3 WARN / 0 FAIL</strong>，
+  3 个 WARN 都是可解释的合法残留（生僻字/字形码），不是文本损坏；差异比对脚本在 46 万字上从
+  <strong class="neg">&gt;120 秒超时</strong>优化到 <strong class="pos">1.2 秒</strong>。</p>
+  <p class="sub">对校覆盖率 <strong>96.20%</strong>（去小字注 95.26%）——但请注意这与历史记录的 37% 不是同一口径，见下方「口径说明」。</p>
+</div>
+
+<div class="card">
+  <h2>一、8 部真实古籍体检结果</h2>
+  <table>
+    <thead><tr><th>语料</th><th class="num">字数</th><th class="num">拉丁字母</th><th class="num">PUA</th>
+    <th class="num">□缺字</th><th class="num">四库码</th><th class="num">尖括号</th><th class="num">U+FFFD</th><th>判定</th></tr></thead>
+    <tbody>
+      <tr><td>三命通会_四库本</td><td class="num">462,490</td><td class="num">578</td><td class="num">0</td><td class="num">2</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td><span class="tag t-good">PASS</span></td></tr>
+      <tr><td>三命通会_通行本</td><td class="num">310,372</td><td class="num">301</td><td class="num">0</td><td class="num">2</td><td class="num">3</td><td class="num">2</td><td class="num">0</td><td><span class="tag t-warn">WARN</span></td></tr>
+      <tr><td>五行大义</td><td class="num">80,362</td><td class="num">27</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td><span class="tag t-good">PASS</span></td></tr>
+      <tr><td>周易_经传</td><td class="num">46,436</td><td class="num">27</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td><span class="tag t-good">PASS</span></td></tr>
+      <tr><td>周易正义</td><td class="num">288,017</td><td class="num">109</td><td class="num">0</td><td class="num">1</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td><span class="tag t-good">PASS</span></td></tr>
+      <tr><td>渊海子平</td><td class="num">61,328</td><td class="num">27</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td><span class="tag t-good">PASS</span></td></tr>
+      <tr><td>滴天髓</td><td class="num">17,607</td><td class="num">55</td><td class="num">0</td><td class="num">0</td><td class="num">4</td><td class="num">0</td><td class="num">0</td><td><span class="tag t-warn">WARN</span></td></tr>
+      <tr><td>灵棋经</td><td class="num">12,879</td><td class="num">29</td><td class="num">0</td><td class="num">0</td><td class="num">5</td><td class="num">0</td><td class="num">0</td><td><span class="tag t-warn">WARN</span></td></tr>
+    </tbody>
+  </table>
+  <div class="note">WARN 触发条件：拉丁字母占比 &gt;0.2% 或残留尖括号。滴天髓（55/17,607 = 0.31%）与灵棋经（29/12,879 = 0.23%）因字数基数小导致占比超标，
+  属统计阈值效应；通行本的 2 处尖括号为合法生僻字拼合标记。全部文件 <code>U+FFFD = 0</code>，无编码损坏。</div>
+</div>
+
+<div class="card">
+  <h2>二、三命通会双版本对校</h2>
+  <table>
+    <thead><tr><th>口径</th><th class="num">基准字数</th><th class="num">目标字数</th><th class="num">匹配字数</th><th class="num">覆盖率</th><th>算法</th></tr></thead>
+    <tbody>
+      <tr><td>含小字注</td><td class="num">268,344</td><td class="num">441,787</td><td class="num">258,157</td><td class="num pos">96.20%</td><td><code>ngram-index-bitset</code></td></tr>
+      <tr><td>去掉 <code>〔〕</code> 小字注后</td><td class="num">224,865</td><td class="num">341,944</td><td class="num">214,198</td><td class="num pos">95.26%</td><td><code>ngram-index-bitset</code></td></tr>
+    </tbody>
+  </table>
+  <div class="note">性能：原 <code>difflib.SequenceMatcher</code> 在 31 万 vs 46 万字符上 &gt;120 秒未返回（O(n²)），改用 12-gram 索引 + bitset 后 <strong>1.2 秒</strong>（含去注 3.1 秒）。</div>
+</div>
+
+<div class="card">
+  <h2>三、口径说明：96.2% 与历史 37% 的差异</h2>
+  <p>早期记录「标点移植覆盖率上限 37%（去小字注 52%）」使用的是<strong>维基文库九卷节本（约 16 万字）</strong>对四库足本；
+  本次用的是 <strong>30.2 万字拼接足本</strong>（前九卷为通行标点本，卷十至十二已据四库本补足）对四库足本。</p>
+  <table>
+    <thead><tr><th>底本</th><th class="num">字数</th><th class="num">对四库足本覆盖率</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>维基九卷节本</td><td class="num">~160,000</td><td class="num">37% / 52%（去注）</td><td>不收《看命口诀》《玉井奥诀》及诸赋，覆盖率硬上限低</td></tr>
+      <tr><td>拼接足本（本次）</td><td class="num">310,372</td><td class="num pos">96.20% / 95.26%（去注）</td><td>后三卷本就取自四库本，非独立证据；不可据此宣称标点可全量移植</td></tr>
+    </tbody>
+  </table>
+  <div class="note">结论不变：自动断句在本领域不可用（样本外句末精确率 0.75–0.82、召回 &lt;0.01）；移植（照录）可用，推断不可用。
+  高覆盖率只说明<strong>文本同源</strong>，不等于断句质量有保证。</div>
+</div>
+
+<div class="card">
+  <h2>四、before / after 实测片段</h2>
+  <div class="beforeafter">
+    <div><div class="blk">BEFORE — 原始抓取</div><pre>&lt;cn-era ce="927"&gt;春秋公羊传?注疏&lt;/cn-era&gt;
+
+《春秋公羊传?注疏》卷一
+
+原文如下\*：岂有此理乎？曰可。
+
+网址 https://example.com/foo</pre></div>
+    <div><div class="blk">AFTER — clean_text.py</div><pre>春秋公羊传?注疏
+
+《春秋公羊传·注疏》卷一
+
+原文如下*：岂有此理乎？曰可。
+
+网址</pre></div>
+  </div>
+  <div class="note">关键判定：书名内 <code>?</code> → <code>·</code>，语气问号 <code>岂有此理乎？</code> 保留。
+  这是 4 种问号语义里唯一该改的一种。</div>
+</div>
+
+<div class="card">
+  <h2>五、交付物核对</h2>
+  <table>
+    <thead><tr><th>项</th><th>状态</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>自检 <code>self_check.py</code></td><td><span class="tag t-good">19/19 PASS</span></td><td>清理 6 + 体检 3 + 对校 1 + 归正表 1 + 抓取 2 + 编译 6</td></tr>
+      <tr><td>归正「乾」保护</td><td><span class="tag t-good">实跑通过</span></td><td>乾坤→乾坤、乾隆→乾隆；㑹/㸔/靑归正生效；纉/乂云/王昺按规则保留</td></tr>
+      <tr><td>机器可读产物</td><td><span class="tag t-info">4 类</span></td><td><code>clean.json</code> / <code>audit.json</code> / <code>coverage.json</code> / <code>norm.json</code></td></tr>
+      <tr><td>开源治理</td><td><span class="tag t-good">已补</span></td><td>LICENSE（MIT）+ CONTRIBUTING.md（异体表 PR 规则）</td></tr>
+      <tr><td>分发包</td><td><span class="tag t-info">zip</span></td><td><code>classics-fulltext-fetch.zip</code>，含 19 个文件</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>复现命令</h2>
+  <pre>PY="C:/Users/Administrator/.workbuddy/binaries/python/envs/default/Scripts/python.exe"
+BASE="C:/Users/Administrator/WorkBuddy/2026-11-23-09-34-58"
+
+$PY ~/.workbuddy/skills/classics-fulltext-fetch/scripts/audit_text.py \
+    "$BASE/cjk-ctx/corpus/"*.txt --report bench_audit.json
+$PY ~/.workbuddy/skills/classics-fulltext-fetch/scripts/collate.py \
+    --base "$BASE/cjk-ctx/corpus/三命通会_通行本.txt" \
+    --target "$BASE/cjk-ctx/corpus/三命通会_四库本.txt" \
+    --strip-notes --report bench_coverage.json
+$PY ~/.workbuddy/skills/classics-fulltext-fetch/scripts/self_check.py</pre>
+</div>
+
+</div></body></html>

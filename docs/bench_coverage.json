@@ -1,0 +1,18 @@
+{
+  "base_chars": 268344,
+  "target_chars": 441787,
+  "strip_notes": false,
+  "ngram": 12,
+  "algorithm": "ngram-index-bitset",
+  "matched_chars": 258157,
+  "coverage": 0.962,
+  "without_notes": {
+    "base_chars": 224865,
+    "target_chars": 341944,
+    "strip_notes": true,
+    "ngram": 12,
+    "algorithm": "ngram-index-bitset",
+    "matched_chars": 214198,
+    "coverage": 0.9526
+  }
+}

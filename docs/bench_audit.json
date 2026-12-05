@@ -1,0 +1,282 @@
+{
+  "schema": "classics-text-audit/1",
+  "summary": {
+    "files": 8,
+    "pass": 5,
+    "warn": 3,
+    "fail": 0
+  },
+  "results": [
+    {
+      "file": "C:\\Users\\Administrator\\WorkBuddy\\2026-11-23-09-34-58\\cjk-ctx\\corpus\\三命通会_四库本.txt",
+      "chars": 462490,
+      "counts": {
+        "latin_letters": 578,
+        "html_brackets": 0,
+        "backslash_escape": 0,
+        "replacement_char": 0,
+        "missing_glyph_box": 2,
+        "private_use": 0,
+        "siku_code": 4,
+        "question_mark": 0
+      },
+      "ratios": {
+        "latin_letters": 0.00125,
+        "html_brackets": 0.0,
+        "backslash_escape": 0.0,
+        "replacement_char": 0.0,
+        "missing_glyph_box": 4e-06,
+        "private_use": 0.0,
+        "siku_code": 9e-06,
+        "question_mark": 0.0
+      },
+      "flags": [
+        {
+          "level": "INFO",
+          "item": "siku_code",
+          "msg": "四库全书电子版字形码，无对照表则保留"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "file": "C:\\Users\\Administrator\\WorkBuddy\\2026-11-23-09-34-58\\cjk-ctx\\corpus\\三命通会_通行本.txt",
+      "chars": 310372,
+      "counts": {
+        "latin_letters": 301,
+        "html_brackets": 2,
+        "backslash_escape": 0,
+        "replacement_char": 0,
+        "missing_glyph_box": 2,
+        "private_use": 0,
+        "siku_code": 3,
+        "question_mark": 47
+      },
+      "ratios": {
+        "latin_letters": 0.00097,
+        "html_brackets": 6e-06,
+        "backslash_escape": 0.0,
+        "replacement_char": 0.0,
+        "missing_glyph_box": 6e-06,
+        "private_use": 0.0,
+        "siku_code": 1e-05,
+        "question_mark": 0.000151
+      },
+      "flags": [
+        {
+          "level": "WARN",
+          "item": "html_brackets",
+          "msg": "残留尖括号，需人工看是否为合法生僻字拼合标记"
+        },
+        {
+          "level": "INFO",
+          "item": "siku_code",
+          "msg": "四库全书电子版字形码，无对照表则保留"
+        }
+      ],
+      "verdict": "WARN"
+    },
+    {
+      "file": "C:\\Users\\Administrator\\WorkBuddy\\2026-11-23-09-34-58\\cjk-ctx\\corpus\\五行大义.txt",
+      "chars": 80362,
+      "counts": {
+        "latin_letters": 27,
+        "html_brackets": 0,
+        "backslash_escape": 0,
+        "replacement_char": 0,
+        "missing_glyph_box": 0,
+        "private_use": 0,
+        "siku_code": 4,
+        "question_mark": 0
+      },
+      "ratios": {
+        "latin_letters": 0.000336,
+        "html_brackets": 0.0,
+        "backslash_escape": 0.0,
+        "replacement_char": 0.0,
+        "missing_glyph_box": 0.0,
+        "private_use": 0.0,
+        "siku_code": 5e-05,
+        "question_mark": 0.0
+      },
+      "flags": [
+        {
+          "level": "INFO",
+          "item": "siku_code",
+          "msg": "四库全书电子版字形码，无对照表则保留"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "file": "C:\\Users\\Administrator\\WorkBuddy\\2026-11-23-09-34-58\\cjk-ctx\\corpus\\周易_经传.txt",
+      "chars": 46436,
+      "counts": {
+        "latin_letters": 27,
+        "html_brackets": 0,
+        "backslash_escape": 0,
+        "replacement_char": 0,
+        "missing_glyph_box": 0,
+        "private_use": 0,
+        "siku_code": 4,
+        "question_mark": 0
+      },
+      "ratios": {
+        "latin_letters": 0.000581,
+        "html_brackets": 0.0,
+        "backslash_escape": 0.0,
+        "replacement_char": 0.0,
+        "missing_glyph_box": 0.0,
+        "private_use": 0.0,
+        "siku_code": 8.6e-05,
+        "question_mark": 0.0
+      },
+      "flags": [
+        {
+          "level": "INFO",
+          "item": "siku_code",
+          "msg": "四库全书电子版字形码，无对照表则保留"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "file": "C:\\Users\\Administrator\\WorkBuddy\\2026-11-23-09-34-58\\cjk-ctx\\corpus\\周易正义.txt",
+      "chars": 288017,
+      "counts": {
+        "latin_letters": 109,
+        "html_brackets": 0,
+        "backslash_escape": 0,
+        "replacement_char": 0,
+        "missing_glyph_box": 1,
+        "private_use": 0,
+        "siku_code": 4,
+        "question_mark": 3
+      },
+      "ratios": {
+        "latin_letters": 0.000378,
+        "html_brackets": 0.0,
+        "backslash_escape": 0.0,
+        "replacement_char": 0.0,
+        "missing_glyph_box": 3e-06,
+        "private_use": 0.0,
+        "siku_code": 1.4e-05,
+        "question_mark": 1e-05
+      },
+      "flags": [
+        {
+          "level": "INFO",
+          "item": "siku_code",
+          "msg": "四库全书电子版字形码，无对照表则保留"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "file": "C:\\Users\\Administrator\\WorkBuddy\\2026-11-23-09-34-58\\cjk-ctx\\corpus\\渊海子平.txt",
+      "chars": 61328,
+      "counts": {
+        "latin_letters": 27,
+        "html_brackets": 0,
+        "backslash_escape": 0,
+        "replacement_char": 0,
+        "missing_glyph_box": 0,
+        "private_use": 0,
+        "siku_code": 4,
+        "question_mark": 2
+      },
+      "ratios": {
+        "latin_letters": 0.00044,
+        "html_brackets": 0.0,
+        "backslash_escape": 0.0,
+        "replacement_char": 0.0,
+        "missing_glyph_box": 0.0,
+        "private_use": 0.0,
+        "siku_code": 6.5e-05,
+        "question_mark": 3.3e-05
+      },
+      "flags": [
+        {
+          "level": "INFO",
+          "item": "siku_code",
+          "msg": "四库全书电子版字形码，无对照表则保留"
+        }
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "file": "C:\\Users\\Administrator\\WorkBuddy\\2026-11-23-09-34-58\\cjk-ctx\\corpus\\滴天髓.txt",
+      "chars": 17607,
+      "counts": {
+        "latin_letters": 55,
+        "html_brackets": 0,
+        "backslash_escape": 0,
+        "replacement_char": 0,
+        "missing_glyph_box": 0,
+        "private_use": 0,
+        "siku_code": 4,
+        "question_mark": 0
+      },
+      "ratios": {
+        "latin_letters": 0.003124,
+        "html_brackets": 0.0,
+        "backslash_escape": 0.0,
+        "replacement_char": 0.0,
+        "missing_glyph_box": 0.0,
+        "private_use": 0.0,
+        "siku_code": 0.000227,
+        "question_mark": 0.0
+      },
+      "flags": [
+        {
+          "level": "WARN",
+          "item": "latin_letters",
+          "msg": "拉丁字母占比 >0.2%，可能有字符替换讹误"
+        },
+        {
+          "level": "INFO",
+          "item": "siku_code",
+          "msg": "四库全书电子版字形码，无对照表则保留"
+        }
+      ],
+      "verdict": "WARN"
+    },
+    {
+      "file": "C:\\Users\\Administrator\\WorkBuddy\\2026-11-23-09-34-58\\cjk-ctx\\corpus\\灵棋经.txt",
+      "chars": 12879,
+      "counts": {
+        "latin_letters": 29,
+        "html_brackets": 0,
+        "backslash_escape": 0,
+        "replacement_char": 0,
+        "missing_glyph_box": 0,
+        "private_use": 0,
+        "siku_code": 5,
+        "question_mark": 0
+      },
+      "ratios": {
+        "latin_letters": 0.002252,
+        "html_brackets": 0.0,
+        "backslash_escape": 0.0,
+        "replacement_char": 0.0,
+        "missing_glyph_box": 0.0,
+        "private_use": 0.0,
+        "siku_code": 0.000388,
+        "question_mark": 0.0
+      },
+      "flags": [
+        {
+          "level": "WARN",
+          "item": "latin_letters",
+          "msg": "拉丁字母占比 >0.2%，可能有字符替换讹误"
+        },
+        {
+          "level": "INFO",
+          "item": "siku_code",
+          "msg": "四库全书电子版字形码，无对照表则保留"
+        }
+      ],
+      "verdict": "WARN"
+    }
+  ]
+}
