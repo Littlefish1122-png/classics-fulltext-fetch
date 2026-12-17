@@ -18,6 +18,12 @@ import json
 import re
 from pathlib import Path
 
+
+def _read(path) -> str:
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        return f.read()
+
+
 PUNCT = re.compile(r"[\s，。、；：？！「」『』（）《》〈〉·—…\[\]{}（）]")
 # 小字注三种常见形态：维基模板、括注、古籍整理本通用的〔〕旧注/双行小字注
 SMALL_NOTE = re.compile(r"\{\{SK notes\|.*?\}\}|（小字.*?）|〔[^〕\n]{0,200}〕", re.S)
@@ -64,8 +70,8 @@ def main() -> int:
     ap.add_argument("--report", help="输出 JSON；省略写 stdout")
     args = ap.parse_args()
 
-    a = Path(args.base).read_text(encoding="utf-8", newline="")
-    b = Path(args.target).read_text(encoding="utf-8", newline="")
+    a = _read(args.base)
+    b = _read(args.target)
     both = coverage(a, b, strip_notes=False)
     if args.strip_notes:
         both["without_notes"] = coverage(a, b, strip_notes=True)

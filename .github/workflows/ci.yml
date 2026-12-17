@@ -1,0 +1,86 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PYTHONIOENCODING: utf-8
+
+jobs:
+  selfcheck:
+    name: self-check (py${{ matrix.python }} / ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      - name: 自检（19 项）
+        run: python scripts/self_check.py
+
+      - name: 清理流水线冒烟
+        shell: bash
+        run: |
+          mkdir -p .ci-tmp
+          python scripts/clean_text.py tests/fixtures/dirty_sample.md .ci-tmp/clean.txt --report .ci-tmp/clean.json
+          python scripts/audit_text.py .ci-tmp/clean.txt --report .ci-tmp/audit.json
+          python -c "import json; d=json.load(open('.ci-tmp/audit.json',encoding='utf-8')); assert d['summary']['fail']==0"
+
+  normalize:
+    name: normalize (opencc + zhconv)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 安装依赖
+        run: python -m pip install opencc-python-unofficial zhconv
+      - name: 乾字保护实跑
+        shell: bash
+        run: |
+          mkdir -p .ci-tmp
+          printf '乾坤 乾隆 㑹 㸔 靑 纉 乂云 王昺\n' > .ci-tmp/in.txt
+          python scripts/normalize_text.py .ci-tmp/in.txt .ci-tmp/out.txt \
+            --variants assets/variant_table.json --report .ci-tmp/norm.json
+          grep -q '乾坤 乾隆' .ci-tmp/out.txt
+          grep -q '会 看 青' .ci-tmp/out.txt
+          grep -q '王昺' .ci-tmp/out.txt
+          python -c "import json; d=json.load(open('.ci-tmp/norm.json',encoding='utf-8')); assert d['qian_protected']==2 and d['qian_restored']==2"
+
+  package:
+    name: validate zip
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 校验 frontmatter 与目录结构
+        run: |
+          python - <<'PY'
+          import re
+          from pathlib import Path
+          root = Path('.')
+          md = (root / 'SKILL.md').read_text(encoding='utf-8')
+          assert md.startswith('---')
+          fm = re.match(r'^---\n(.*?)\n---', md, re.S).group(1)
+          for k in ('name:', 'description:', 'agent_created: true'):
+              assert k in fm, k
+          for d in ('scripts', 'references', 'assets', 'tests'):
+              assert (root / d).is_dir(), d
+          print('skill structure OK')
+          PY

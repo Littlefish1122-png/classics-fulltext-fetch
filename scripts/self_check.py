@@ -14,6 +14,17 @@ import json
 import sys
 from pathlib import Path
 
+# Windows 控制台默认 charmap，中文检查项会触发 UnicodeEncodeError
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        _stream.reconfigure(encoding="utf-8")
+
+
+def _read(path) -> str:
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        return f.read()
+
+
 ROOT = Path(__file__).resolve().parent.parent
 FIX = ROOT / "tests" / "fixtures"
 
@@ -35,9 +46,9 @@ def run() -> list[dict]:
 
     # 1. 清理流水线
     clean = load("clean_text")
-    raw = (FIX / "dirty_sample.md").read_text(encoding="utf-8", newline="")
+    raw = _read(FIX / "dirty_sample.md")
     out, report = clean.clean_text(raw)
-    expected = (FIX / "expected_clean.txt").read_text(encoding="utf-8", newline="")
+    expected = _read(FIX / "expected_clean.txt")
     record("clean_text 输出一致", out.strip() == expected.strip(),
            f"got {len(out)} chars / want {len(expected)} chars")
     record("clean_text 去除 HTML 标签", "<cn-era" not in out)

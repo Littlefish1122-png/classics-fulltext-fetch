@@ -13,6 +13,17 @@ import re
 import sys
 from pathlib import Path
 
+
+def _read(path) -> str:
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        return f.read()
+
+
+def _write(path, text: str) -> None:
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(text)
+
+
 FRONTMATTER = re.compile(r"\A---\s*\n(.*?)\n---\s*\n", re.S)
 TAG = re.compile(r"</?[A-Za-z][^<>]*?>")
 ESC = re.compile(r"\\([\\`*_{}\[\]()#+\-.!=~<>|])")
@@ -71,11 +82,11 @@ def main() -> int:
     if args.stdin or args.input is None:
         raw = sys.stdin.read()
     else:
-        raw = Path(args.input).read_text(encoding="utf-8", newline="")
+        raw = _read(args.input)
 
     clean, report = clean_text(raw)
     if args.output:
-        Path(args.output).write_text(clean, encoding="utf-8", newline="")
+        _write(args.output, clean)
     else:
         sys.stdout.write(clean)
 

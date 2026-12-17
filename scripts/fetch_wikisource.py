@@ -22,6 +22,12 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+
+def _write(path, text: str) -> None:
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(text)
+
+
 API = "https://zh.wikisource.org/w/api.php"
 UA = {"User-Agent": "Mozilla/5.0 (compatible; classics-fetch/1.0)"}
 POEM = re.compile(r'<div class="poem">(.*?)</div>', re.S)
@@ -121,7 +127,7 @@ def main() -> int:
     for i, title in enumerate(pages, 1):
         text = fetch_page(title, args.mode)
         name = re.sub(r'[\\/:*?"<>|]', "_", title.split("/")[-1]) + ".txt"
-        (out / name).write_text(text, encoding="utf-8", newline="")
+        _write(out / name, text)
         manifest.append({"title": title, "file": name, "chars": len(text)})
         print(f"{i:03d} {title} -> {name} ({len(text)})", flush=True)
         time.sleep(0.3)

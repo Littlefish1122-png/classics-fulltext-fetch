@@ -12,6 +12,13 @@ import json
 import re
 from pathlib import Path
 
+
+def _read(path) -> str:
+    # Path.read_text(newline=) 仅 3.13+；用 open() 保持 3.9-3.12 兼容且换行不被改写
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        return f.read()
+
+
 CHECKS = {
     "latin_letters": re.compile(r"[A-Za-z]"),
     "html_brackets": re.compile(r"<[^<>]{0,80}>"),
@@ -25,7 +32,7 @@ CHECKS = {
 
 
 def audit_one(path: Path) -> dict:
-    text = path.read_text(encoding="utf-8", newline="")
+    text = _read(path)
     nchar = max(len(text), 1)
     counts = {name: len(rx.findall(text)) for name, rx in CHECKS.items()}
     ratios = {name: round(count / nchar, 6) for name, count in counts.items()}

@@ -15,6 +15,17 @@ import json
 import sys
 from pathlib import Path
 
+
+def _read(path) -> str:
+    with open(path, "r", encoding="utf-8", newline="") as f:
+        return f.read()
+
+
+def _write(path, text: str) -> None:
+    with open(path, "w", encoding="utf-8", newline="") as f:
+        f.write(text)
+
+
 QIAN_GUARD = "\ue000"  # 私用区占位，专门保护「乾」
 
 
@@ -67,11 +78,11 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="只输出统计，不写 output")
     args = ap.parse_args()
 
-    raw = Path(args.input).read_text(encoding="utf-8", newline="")
+    raw = _read(args.input)
     out, report = normalize(raw, load_variants(args.variants))
 
     if not args.dry_run:
-        Path(args.output).write_text(out, encoding="utf-8", newline="")
+        _write(args.output, out)
     if args.report:
         Path(args.report).write_text(
             json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
