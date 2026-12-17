@@ -48,7 +48,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: 安装依赖
-        run: python -m pip install opencc-python-unofficial zhconv
+        run: python -m pip install opencc-python-reimplemented zhconv
       - name: 乾字保护实跑
         shell: bash
         run: |

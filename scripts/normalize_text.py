@@ -43,7 +43,7 @@ def normalize(raw: str, variants: dict[str, str]) -> tuple[str, dict]:
         import zhconv  # type: ignore
     except ImportError as exc:
         raise SystemExit(
-            "缺少依赖：pip install opencc-python-unofficial zhconv\n"
+            "缺少依赖：pip install opencc-python-reimplemented zhconv\n"
             f"原始错误：{exc}"
         ) from exc
 
